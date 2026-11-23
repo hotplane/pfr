@@ -1,0 +1,8 @@
+###TITLE### 5.3.{{ section_num }} {{ section.title }}
+###META### > 试验时间：{{ section.time }}；
+###META### > 负荷调节范围：{{ section.load_range }}；
+###META### > 负荷变化速率设定：{{ section.rate }}。
+
+{% for cycle in section.cycles %}
+{{ cycle.cycle_num }}试验开始时机组负荷为{{ cycle.start_load }}，目标负荷设为{{ cycle.target_load }}，负荷变化率设定为{{ section.rate }}，负荷指令{{ cycle.start_time }}开始动作，实际负荷{{ cycle.end_time }}到达目标值，{{ cycle.steady_time }}进入稳态，试验数据如{{ cycle.table }}所示，试验曲线见附录A中{{ cycle.figure }}所示。
+{% endfor %}
