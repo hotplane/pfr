@@ -546,11 +546,12 @@ def btn_addwin(x, y, btn_calc):  # 增加数据窗口
                                     bg=addinfo_window.cget('bg'))
     separator.create_line(0, 4, 2000, 4, fill='black', dash=(4, 3))
     separator.grid(row=13, column=0, columnspan=6, sticky='ew', padx=5) 
+    
     # 第十四行动作负荷
     #90%动作负荷 95%动作负荷
     lb140 = Label(addinfo_window, text='90%时间:', font=font, fg=fg)
     lb140.grid(row=14, column=0)
-    lb141= Label(addinfo_window, text='', font=font, fg=fg)
+    lb141 = Label(addinfo_window, text='', font=font, fg=fg)
     lb141.grid(row=14, column=1)
         
     en145 = Entry(addinfo_window, width=6, font=font, bd=2)
