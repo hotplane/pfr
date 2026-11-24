@@ -7,10 +7,8 @@
                 time_start(试验开始时间datatime): [
                         [ldc_before试验前负荷指令(MW) load_before试验前负荷(MW) mpress_before试验前压力(Mpa) vlv_before试验前阀位(%)]
                         [ldc_after试验后负荷指令(MW) load_after试验后负荷(MW) mpress_after试验后压力(Mpa) vlv_after试验后阀位(%)]
-                        [load_15s(15s负荷MW)  load_30s(30s负荷MW)  load_dev稳定后负荷变化量(MW) ]
-                        [load_90(90%动作负荷MW) time_load_90(90%动作负荷时间) load_95(95%动作负荷MW) time_load_95(95%动作负荷时间) ]
-                        [load_15s_per(15s负荷%) load_30s_per(30s负荷%) load_dev_per稳定后负荷变化量(%) 
-                            delaysecond滞后时间(s) risesecond上升时间(s) settlesecond调节时间(s) droop转速不等率(%)]
+                        [load_15s(15s负荷MW)  load_30s(30s负荷MW)  load_dev稳定后负荷变化量(MW) load_90(90%动作负荷MW) time_load_90(90%动作负荷时间) load_95(95%动作负荷MW)  time_load_95(95%动作负荷时间)]
+                        [load_15s_per(15s负荷%) load_30s_per(30s负荷%) load_dev_per稳定后负荷变化量(%) delaysecond滞后时间(s) risesecond上升时间(s) settlesecond调节时间(s) droop转速不等率(%) ]
                         [load_15s_NOOK(15s负荷不合格) load_30s_NOOK(30s负荷不合格) load_dev_NOOK(稳定后负荷变化量不合格) 
                             delaysecond_NOOK(滞后时间不合格) risesecond_NOOK(上升时间不合格) settlesecond_NOOK(调节时间不合格) droop_NOOK(转速不等率不合格) 
                             selected_flag(选中标志) max_slip_flag(最大转差标志)]

@@ -7,10 +7,8 @@
                 time_start(试验开始时间datatime): [
                         [ldc_before试验前负荷指令(MW) load_before试验前负荷(MW) mpress_before试验前压力(Mpa) vlv_before试验前阀位(%)]
                         [ldc_after试验后负荷指令(MW) load_after试验后负荷(MW) mpress_after试验后压力(Mpa) vlv_after试验后阀位(%)]
-                        [load_15s(15s负荷MW)  load_30s(30s负荷MW)  load_dev稳定后负荷变化量(MW) ]
-                        [load_90(90%动作负荷MW) time_load_90(90%动作负荷时间) load_95(95%动作负荷MW) time_load_95(95%动作负荷时间) ]
-                        [load_15s_per(15s负荷%) load_30s_per(30s负荷%) load_dev_per稳定后负荷变化量(%) 
-                            delaysecond滞后时间(s) risesecond上升时间(s) settlesecond调节时间(s) droop转速不等率(%)]
+                        [load_15s(15s负荷MW)  load_30s(30s负荷MW)  load_dev稳定后负荷变化量(MW) load_90(90%动作负荷MW) time_load_90(90%动作负荷时间) load_95(95%动作负荷MW)  time_load_95(95%动作负荷时间)]
+                        [load_15s_per(15s负荷%) load_30s_per(30s负荷%) load_dev_per稳定后负荷变化量(%) delaysecond滞后时间(s) risesecond上升时间(s) settlesecond调节时间(s) droop转速不等率(%) ]
                         [load_15s_NOOK(15s负荷不合格) load_30s_NOOK(30s负荷不合格) load_dev_NOOK(稳定后负荷变化量不合格) 
                             delaysecond_NOOK(滞后时间不合格) risesecond_NOOK(上升时间不合格) settlesecond_NOOK(调节时间不合格) droop_NOOK(转速不等率不合格) 
                             selected_flag(选中标志) max_slip_flag(最大转差标志)]
@@ -299,14 +297,14 @@ def btn_addwin(x, y, btn_calc):  # 增加数据窗口
 
     '''增加数据窗口'''
     #数据定义
-    list_load =[]
+    list_load = []
     list_speed = []
     time_start = datetime.now()
-    list_test_before=[]
-    list_test_after=[]
-    list_15s=[]
-    list_30s=[]
-    list
+    list_test_before = []
+    list_test_after = []
+    list_process = []
+    list_result = []
+    list_flag = []
 
 
     # win_main.attributes("-disabled", 1)
@@ -335,6 +333,7 @@ def btn_addwin(x, y, btn_calc):  # 增加数据窗口
     lb02.grid(row=0, column=2)
     en03 = Entry(addinfo_window, width=6, font=font, bd=2)
     en03.grid(row=0, column=3, sticky='w', pady=2)
+
     # 负荷点和负荷点百分比的联动更新
     def update_load_point(source):
         target = en03 if source is en01 else en01
@@ -356,7 +355,7 @@ def btn_addwin(x, y, btn_calc):  # 增加数据窗口
 
     for load_point_entry in (en01, en03):
         bind_dynamic_update(load_point_entry, update_load_point)
-    #第1行 转速
+    # 第1行 转速
     lb10 = Label(addinfo_window, text='实际转速:', font=font, fg=fg)
     lb10.grid(row=1, column=0)
     speed_value = tkinter.StringVar()
