@@ -280,20 +280,47 @@ class TimeEntry(tkinter.Frame):
 
 
 # btn2 添加数据按钮响应函数
+# 配合增加数据窗口使用的窗口数据动态更新函数
+def bind_dynamic_update(
+    source, callback, sequences=("<KeyRelease>", "<<Paste>>", "<<Cut>>")
+):
+    if isinstance(source, tkinter.Variable):
+        source.trace_add("write", lambda *_: callback(source))
+        return
+
+    def schedule_update(event):
+        event.widget.after_idle(callback, event.widget)
+
+    for sequence in sequences:
+        source.bind(sequence, schedule_update)
+
+
 def btn_addwin(x, y, btn_calc):  # 增加数据窗口
 
     '''增加数据窗口'''
+    #数据定义
+    list_load =[]
+    list_speed = []
+    time_start = datetime.now()
+    list_test_before=[]
+    list_test_after=[]
+    list_15s=[]
+    list_30s=[]
+    list
+
+
     # win_main.attributes("-disabled", 1)
     addinfo_window = tkinter.Toplevel()
     addinfo_window.title("增加数据")
-    addinfo_window.geometry('{}x{}+{}+{}'.format(820, 600, x, y))
+    addinfo_window.geometry('{}x{}+{}+{}'.format(820, 500, x, y))
     addinfo_window.resizable(width=False, height=False)
+
     for row in range(18):
         addinfo_window.grid_rowconfigure(row, pad=4)
 
     addinfo_window.grab_set()
     right_separator = Frame(addinfo_window, width=2, bg='black')
-    right_separator.place(x=660, rely=0.01, relheight=0.55)
+    right_separator.place(x=660, rely=0.01, relheight=0.68)
     # addinfo_window.overrideredirect(True)
     font = ('宋体', 13)
     fg = 'blue'
@@ -327,16 +354,8 @@ def btn_addwin(x, y, btn_calc):  # 增加数据窗口
         target.delete(0, END)
         target.insert(0, f"{converted:.1f}")
 
-    def update_load_point_after_edit(event):
-        update_load_point(event.widget)
-
-    def update_load_point_after_paste(event):
-        event.widget.after_idle(update_load_point, event.widget)
-
     for load_point_entry in (en01, en03):
-        load_point_entry.bind("<KeyRelease>", update_load_point_after_edit)
-        load_point_entry.bind("<<Paste>>", update_load_point_after_paste)
-        load_point_entry.bind("<<Cut>>", update_load_point_after_paste)
+        bind_dynamic_update(load_point_entry, update_load_point)
     #第1行 转速
     lb10 = Label(addinfo_window, text='实际转速:', font=font, fg=fg)
     lb10.grid(row=1, column=0)
@@ -398,24 +417,23 @@ def btn_addwin(x, y, btn_calc):  # 增加数据窗口
         finally:
             updating_speed_fields = False
 
-    speed_value.trace_add(
-        "write", lambda *_: update_speed_fields("speed")
-    )
-    slip_value.trace_add(
-        "write", lambda *_: update_speed_fields("slip")
-    )
-    frequency_value.trace_add(
-        "write", lambda *_: update_speed_fields("frequency")
-    )
+    for value, field in (
+        (speed_value, "speed"),
+        (slip_value, "slip"),
+        (frequency_value, "frequency"),
+    ):
+        bind_dynamic_update(
+            value, lambda _source, field=field: update_speed_fields(field)
+        )
 
-    def format_frequency_on_focus_out(event):
+    def format_frequency_on_focus_out(_source):
         try:
             frequency = float(frequency_value.get())
         except ValueError:
             return
         frequency_value.set(f"{frequency:.3f}")
 
-    en15.bind("<FocusOut>", format_frequency_on_focus_out)
+    bind_dynamic_update(en15, format_frequency_on_focus_out, ("<FocusOut>",))
 
     separator = Frame(addinfo_window, height=2, bg='black')
     separator.grid(row=2, column=0, columnspan=8, sticky="ew", padx=5, pady=5)
@@ -472,7 +490,8 @@ def btn_addwin(x, y, btn_calc):  # 增加数据窗口
 
     lb73 = Label(addinfo_window, text='滞后时间(s):', font=font, fg=fg)
     lb73.grid(row=7, column=4)
-    en74 = Entry(addinfo_window, width=6, font=font, bd=2)
+    delaysecond = tkinter.StringVar(master=addinfo_window)
+    en74 = Entry(addinfo_window, width=6, font=font, bd=2, textvariable=delaysecond)
     en74.grid(row=7, column=5, sticky='w', pady=2)
 
     # 第八行分割线
@@ -514,14 +533,7 @@ def btn_addwin(x, y, btn_calc):  # 增加数据窗口
     
     update_second_time(lb91, lb94)
     for time_part in en72.parts:
-        time_part.bind(
-            "<KeyRelease>",
-            lambda event: update_second_time(lb91, lb94, event),
-        )
-        time_part.bind(
-            "<<Paste>>",
-            lambda event: update_second_time(lb91, lb94,event),
-        )
+        bind_dynamic_update(time_part, lambda _source: update_second_time(lb91, lb94))
     
     # 第十行分割线
     separator = tkinter.Canvas(addinfo_window, height=8, highlightthickness=0,
@@ -548,97 +560,139 @@ def btn_addwin(x, y, btn_calc):  # 增加数据窗口
     separator.grid(row=13, column=0, columnspan=6, sticky='ew', padx=5) 
     
     # 第十四行动作负荷
-    #90%动作负荷 95%动作负荷
+    # 90%动作负荷
     lb140 = Label(addinfo_window, text='90%时间:', font=font, fg=fg)
     lb140.grid(row=14, column=0)
     lb141 = Label(addinfo_window, text='', font=font, fg=fg)
     lb141.grid(row=14, column=1)
-        
-    en145 = Entry(addinfo_window, width=6, font=font, bd=2)
-    en145.grid(row=14, column=5, sticky='w', pady=2)
+
+    en143_date = Entry(addinfo_window, width=10, font=font, bd=2)#日期
+    en143_date.grid(row=14, column=3, sticky='w', pady=2)
+    en143_date.insert(0, start_date_str)#用的en71_date行的变量
+    en143_date.config(state='disabled')
+    en144 = TimeEntry(addinfo_window, current_time_str, font)#时间
+    en144.grid(row=14, column=4, sticky='w', pady=2)
+
+    # 95%动作负荷
+    lb150 = Label(addinfo_window, text='95%时间:', font=font, fg=fg)
+    lb150.grid(row=15, column=0)
+    lb151 = Label(addinfo_window, text='', font=font, fg=fg)
+    lb151.grid(row=15, column=1)
+
+    en153_date = Entry(addinfo_window, width=10, font=font, bd=2)#日期
+    en153_date.grid(row=15, column=3, sticky='w', pady=2)
+    en153_date.insert(0, start_date_str)#用的en71_date行的变量
+    en153_date.config(state='disabled')
+    en154 = TimeEntry(addinfo_window, current_time_str, font)#时间
+    en154.grid(row=15, column=4, sticky='w', pady=2)
+
+    # 动作负荷计算
+    def update_load(input1_label, input2_label, input3_label, output_label, modify_value=0.9, event=None):
+        values = (input1_label.get(), input2_label.get(), input3_label.get())
+        if any(not value.strip() for value in values):
+            output_label.config(text='')
+            return
+        try:
+            load = (
+                (float(values[0]) - float(values[1])) * modify_value + float(values[2])
+            )
+        except ValueError:
+            output_label.config(text='输入无效')
+            return
+        output_label.config(text=f'{load:.2f} MW')
+
+    def update_load_after_edit(_source):
+        for output_label, modify_value in ((lb141, 0.9), (lb151, 0.95)):
+            update_load(en111, en51, en52, output_label, modify_value)
+
+    for load_entry in (en111, en51, en52):
+        bind_dynamic_update(load_entry, update_load_after_edit)
+
+    # 第十六行分割线
+    separator = tkinter.Canvas(addinfo_window, height=8, highlightthickness=0,
+                                    bg=addinfo_window.cget('bg'))
+    separator.create_line(0, 4, 2000, 4, fill='black', dash=(4, 3))
+    separator.grid(row=16, column=0, columnspan=6, sticky='ew', padx=5)         
+    
 
 # 第十六行图号，选中标记、备注、，
-    lb161 = Label(addinfo_window, text='图号:', font=font, fg=fg)
-    lb161.grid(row=16, column=0)
-    en161 = Entry(addinfo_window, width=6, font=font, bd=2)
-    en161.grid(row=16, column=1, sticky='w', pady=2) 
+    lb170 = Label(addinfo_window, text='图号:', font=font, fg=fg)
+    lb170.grid(row=17, column=0)
+    en171 = Entry(addinfo_window, width=6, font=font, bd=2)
+    en171.grid(row=17, column=1, sticky='w', pady=2) 
 
     selected_flag = tkinter.IntVar(value=0)
-    check162 = Checkbutton(
+    check172 = Checkbutton(
         addinfo_window, text="选中标记", font=font, fg=fg,
         variable=selected_flag
     )
-    check162.grid(row=16, column=2, sticky='w', pady=2) 
+    check172.grid(row=17, column=2, sticky='w', pady=2) 
 
-    lb164 = Label(addinfo_window, text='备注:', font=font, fg=fg)   
-    lb164.grid(row=16, column=3)
-    en164 = Entry(addinfo_window, width=16, font=font, bd=2)
-    en164.grid(row=16, column=4, sticky='w', pady=2)
+    lb173 = Label(addinfo_window, text='备注:', font=font, fg=fg)   
+    lb173.grid(row=17, column=3)
+    en173 = Entry(addinfo_window, width=16, font=font, bd=2)
+    en173.grid(row=17, column=4, sticky='w', pady=2)
 
     
-    # 第十七行分割线
+    # 第十八行分割线
     separator = Frame(addinfo_window, height=2, bg='black')
-    separator.grid(row=17, column=0, columnspan=20, sticky="ew", padx=5, pady=5)
+    separator.grid(row=18, column=0, columnspan=20, sticky="ew", padx=5, pady=5)
   
-    #计算结果区域
-
+    # 计算结果区域
+    # 最大转差标记
     max_slip_flag = tkinter.IntVar(value=0)
     max_slip_check = Checkbutton(
             addinfo_window, text='最大转差', font=font, fg=fg,
             variable=max_slip_flag
         )
-    max_slip_check.place(x=665, y=32)#窗口向左x增大--->x  向下y增大 
+    max_slip_check.place(x=665, y=32)#窗口向右x增大--->x  向下y增大
 
+    # 15s动作百分比
+    out_lb20 = Label(addinfo_window, text='15s动作(%):', font=font, fg=fg) 
+    out_lb20.place(x=665, y=62)
+    out_lb21 = Label(addinfo_window, text='', font=font, fg=fg) 
+    out_lb21.place(x=780, y=62)
 
+    #30s动作百分比
+    out_lb30 = Label(addinfo_window, text='30s动作(%):', font=font, fg=fg) 
+    out_lb30.place(x=665, y=92)
+    out_lb31 = Label(addinfo_window, text='', font=font, fg=fg) 
+    out_lb31.place(x=780, y=92)
 
+    # 滞后时间
+    out_lb40 = Label(addinfo_window, text='滞后时间(s):', font=font, fg=fg) 
+    out_lb40.place(x=665, y=132)
+    out_lb41 = Label(addinfo_window, textvariable=delaysecond, font=font, fg=fg)
+    out_lb41.place(x=780, y=132)
 
+    #上升时间
+    out_lb50 = Label(addinfo_window, text='上升时间(s):', font=font, fg=fg) 
+    out_lb50.place(x=665, y=162)
+    out_lb51 = Label(addinfo_window, text='', font=font, fg=fg) 
+    out_lb51.place(x=780, y=162)
 
+    # 调节时间
+    out_lb60 = Label(addinfo_window, text='调节时间(s):', font=font, fg=fg)
+    out_lb60.place(x=665, y=192)
+    out_lb61 = Label(addinfo_window, text='', font=font, fg=fg)
+    out_lb61.place(x=780, y=192)
 
-    # 计算结果
-    # lb14 = Label(addinfo_window, text="变化状态:", font=font, fg=fg)
-    # lb14.grid(row=12, column=0, sticky='ew')
-    # lb14.config(anchor=CENTER)
-    # lb15 = Label(addinfo_window, text='--', font=font, fg=fg)
-    # lb15.grid(row=12, column=1, sticky='ew')
-    # lb15.config(anchor=CENTER, font=("宋体", 13))
+    # 负荷变化量
+    out_lb70 = Label(addinfo_window, text='负荷变化(MW):', font=font, fg=fg)  
+    out_lb70.place(x=665, y=232)
+    out_lb71 = Label(addinfo_window, text='', font=font, fg=fg)
+    out_lb71.place(x=780, y=232)
 
-    # lb16 = Label(addinfo_window, text="响应时间:", font=font, fg=fg)
-    # lb16.grid(row=12, column=2, sticky='ew')
-    # lb16.config(anchor=CENTER)
-    # lb17 = Label(addinfo_window, text='--', font=font, fg=fg)
-    # lb17.grid(row=12, column=3, sticky='ew')
-    # lb17.config(anchor=CENTER, font=("宋体", 13))
+    out_lb80 = Label(addinfo_window, text='负荷变化(%):', font=font, fg=fg)  
+    out_lb80.place(x=665, y=262)
+    out_lb81 = Label(addinfo_window, text='', font=font, fg=fg)
+    out_lb81.place(x=780, y=262)
 
-    # lb18 = Label(addinfo_window, text="实际速率:", font=font, fg=fg)
-    # lb18.grid(row=13, column=0, sticky='ew')
-    # lb18.config(anchor=CENTER)
-    # lb19 = Label(addinfo_window, text='--', font=font, fg=fg)
-    # lb19.grid(row=13, column=1, columnspan=2, sticky='ew')
-    # lb19.config(anchor=CENTER, font=("宋体", 13))
-
-    # lb20 = Label(addinfo_window, text="动态偏差:", font=font, fg=fg)
-    # lb20.grid(row=14, column=0, sticky='ew')
-    # lb20.config(anchor=CENTER)
-    # lb21 = Label(addinfo_window, text='--', font=font, fg=fg)
-    # lb21.grid(row=14, column=1, sticky='ew')
-    # lb21.config(anchor=CENTER, font=("宋体", 13))
-
-    # lb22 = Label(addinfo_window, text="静态偏差:", font=font, fg=fg)
-    # lb22.grid(row=14, column=2, sticky='ew')
-    # lb22.config(anchor=CENTER)
-    # lb23 = Label(addinfo_window, text='--', font=font, fg=fg)
-    # lb23.grid(row=14, column=3, sticky='ew')
-    # lb23.config(anchor=CENTER, font=("宋体", 13))
-
-    # lb24 = Label(addinfo_window, text="负荷区段:", font=font, fg=fg)
-    # lb24.grid(row=15, column=0, sticky='ew')
-    # lb24.config(anchor=CENTER)
-    # lb25 = Label(addinfo_window, text='--', font=font, fg=fg)
-    # lb25.grid(row=15, column=1, columnspan=2, sticky='ew')
-    # lb25.config(anchor=CENTER, font=("宋体", 13))
-
-    # separator = Frame(addinfo_window, height=2, bg='black')
-    # separator.grid(row=16, column=0, columnspan=6, sticky="ew", padx=5, pady=5)
+    #转速不等率
+    out_lb90 = Label(addinfo_window, text='不等率(%):', font=font, fg=fg)
+    out_lb90.place(x=665, y=302)
+    out_lb91 = Label(addinfo_window, text='0.1', font=font, fg=fg)
+    out_lb91.place(x=780, y=302)
     
     # 计算按钮
     btn1 = Button(addinfo_window, text="计算数据", font=font,
