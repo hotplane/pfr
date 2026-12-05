@@ -1,0 +1,29 @@
+main_key = [load_point, load_point_per]
+    sub_key = [speed, slip, diff]
+    sub2_key = [time_start]
+    value =[
+                [load_before, ldc_before, press_before, vlv_before],
+                [load_after, ldc_after, press_after, vlv_after],
+                [load_15s, load_30s, load_dev, load_90, time_load_90, load_95, time_load_95],
+                [load_15s_per, load_30s_per, load_dev_per,  delaysecond, risesecond, settlesecond, droop],
+                [load_15s_NOOK, load_30s_NOOK, load_dev_NOOK, 
+                 delaysecond_NOOK, risesecond_NOOK, settlesecond_NOOK, droop_NOOK,
+                 selected_flag, max_slip_flag],
+                [fig_num, remark], 
+            ]
+
+for load_data in statisic_data.values():
+        last_table = insert_table(
+            doc,
+            tablesel=2,
+            values=load_data["detail_rows"],
+            error_flags=load_data["detail_errors"],
+            after_table=last_table,
+        )
+        last_table = insert_table(
+            doc,
+            tablesel=3,
+            values=load_data["statistics_rows"],
+            error_flags=load_data["statistics_errors"],
+            after_table=last_table,
+        )

@@ -1,0 +1,88 @@
+ en01, en03,# 负荷点
+                                                           en11, en13, en15, # 转速、转差、频差
+                                                           en71,en72, en75, en142,en143, en152,en153,# 动作时刻、滞后时间、90%动作时刻、95%动作时刻
+                                                           en51, en52, en53, en54, # 试验前负荷指令、负荷、压力、阀位
+                                                           en111, en112, en113, en114, # 试验后负荷指令、负荷、压力、阀位
+                                                           en171, selected_flag, en173 # 图号、选中标记、备注
+
+# data_info 字典结构：
+{
+    [load_point(负荷点MW)  load_point_per(负荷点%)]: {
+        [speed(实际转速rpm)  slip(转差rpm) diff(频差Hz)]: 
+            {
+                time_start(试验开始时间datatime): [
+                        [ldc_before试验前负荷指令(MW) load_before试验前负荷(MW) mpress_before试验前压力(Mpa) vlv_before试验前阀位(%)]
+                        [ldc_after试验后负荷指令(MW) load_after试验后负荷(MW) mpress_after试验后压力(Mpa) vlv_after试验后阀位(%)]
+                        [load_15s(15s负荷MW)  load_30s(30s负荷MW)  load_dev稳定后负荷变化量(MW) load_90(90%动作负荷MW) time_load_90(90%动作负荷时间) load_95(95%动作负荷MW)  time_load_95(95%动作负荷时间)]
+                        [load_15s_per(15s负荷%) load_30s_per(30s负荷%) load_dev_per稳定后负荷变化量(%) delaysecond滞后时间(s) risesecond上升时间(s) settlesecond调节时间(s) droop转速不等率(%) ]
+                        [load_15s_NOOK(15s负荷不合格) load_30s_NOOK(30s负荷不合格) load_dev_NOOK(稳定后负荷变化量不合格) 
+                            delaysecond_NOOK(滞后时间不合格) risesecond_NOOK(上升时间不合格) settlesecond_NOOK(调节时间不合格) droop_NOOK(转速不等率不合格) 
+                            selected_flag(选中标志) max_slip_flag(最大转差标志)]
+                        [fig_num remark(备注str)]
+                    ]
+                ]
+            }
+}
+
+
+{(128.0, 40.0): 
+    {(2994.0, -6.0, -0.1): 
+        {
+            (datetime.datetime(2026, 10, 18, 9, 38, 45),): [
+                [128.0, 127.86, 10.11, 66.7], 
+                [137.48, 137.93, 9.91, 65.78], 
+                [138.53, 138.67, 10.07, 136.39, datetime.datetime(2026, 10, 18, 9, 38, 50), 136.87, datetime.datetime(2026, 10, 18, 9, 38, 51)], 
+                [125.04, 126.68, 118.01, 2.0, 5.0, 6.0, 4.24], 
+                [0, 0, 0, 0, 0, 0, 0, 0, 0], 
+                ['18', '1']]}, 
+
+
+
+before[0]：试验前负荷指令，MW
+before[1]：试验前负荷，MW
+before[2]：试验前压力，MPa
+before[3]：试验前阀位，%
+after：试验结束后的数据
+
+after[0]：试验后负荷指令，MW
+after[1]：试验后负荷，MW
+after[2]：试验后压力，MPa
+after[3]：试验后阀位，%
+measurements：试验过程中的测量数据
+
+measurements[0]：15 秒负荷，MW
+measurements[1]：30 秒负荷，MW
+measurements[2]：稳定后负荷变化量，MW
+measurements[3]：90% 动作负荷，MW
+measurements[4]：达到 90% 动作负荷的时间
+measurements[5]：95% 动作负荷，MW
+measurements[6]：达到 95% 动作负荷的时间
+results：计算得到的动态性能指标
+
+results[0]：15 秒动作百分比，%
+results[1]：30 秒动作百分比，%
+results[2]：负荷变化百分比，%
+results[3]：滞后时间，秒
+results[4]：上升时间，秒
+results[5]：调节时间，秒
+results[6]：转速不等率，%
+flags：合格性和状态标志，值通常为 0/1
+
+flags[0]：15 秒负荷不合格
+flags[1]：30 秒负荷不合格
+flags[2]：负荷变化量不合格
+flags[3]：滞后时间不合格
+flags[4]：上升时间不合格
+flags[5]：调节时间不合格
+flags[6]：转速不等率不合格
+flags[7]：选中标记
+flags[8]：最大转差标记
+extra：附加文本信息
+
+extra[0]：图号
+extra[1]：备注
+
+
+
+
+               

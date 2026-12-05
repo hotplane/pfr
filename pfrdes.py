@@ -1,47 +1,39 @@
 # -*- coding: utf-8 -*-
-cycno, startload, endcmd, setrate, starttime, endtime, overtime, tablenum, fignum = "","","","","","","","",""
-minrate, respmaxtime, dynamicdev, staticdev, annexnum= "", "", "", "", ""
 conjudge = "满足"  # 指标判定结果：满足/不满足，由主程序在结论生成前更新
-unit_date, unit_name, unit_no, unit_condition, unit_typedes, min_load, max_load = "", "", "", "", "", "", ""
+unit_date, unit_name, unit_no, unit_condition, unit_typedes, test_type, unit_cap = "", "", "", "", "", "", ""
+load_point, load_point_per, load_range_text, load_pointsum_text = "", "", "", ""
+speed_dev, Hz_dev, speed_dev_sum, Hz_dev_sum = "", "", "", ""
+time_start, tablenum, fignum = "", "", ""
+
 report_des = {  
     "abstract": lambda: (
-        f"{unit_date},对{unit_name}{unit_no}号机组进行了{unit_condition}{min_load}%Pe~{max_load}%Pe的自动发电控制（AGC）性能试验。"
-        f"试验包含AGC试验条件检查和AGC性能试验，AGC试验条件检查通过检查调度和机组AGC通信状态信号，"
-        f"并与调度开展联调试验，保证AGC通信信号正常；AGC性能试验为变动负荷试验。选择单向斜坡变动的负荷指令变动模式进行，"
-        f"AGC性能试验在机组较低负荷、较高负荷分别进行，通过记录数据，对该机组的AGC试验主要参数指标进行计算分析，给出试验结论，"
-        f"并对存在问题进行分析，提出下一步的整改意见。"),
+        f"{unit_date},对{unit_name}{unit_no}号机组进行了{unit_condition}{load_range_text}{test_type}。"
+        f"试验在机组长期运行方式下进行，按{load_pointsum_text}工况进行，所有工况的试验均在机组运行稳定情况下进行。"
+        f"通过记录数据，对该机组的一次调频响应滞后时间、幅度调整指标、动态转速不等率等进行了计算分析"
+        f"给出了试验结论，并对存在问题进行了分析，提出了下一步的整改意见。"),
 
-    "preface": lambda: (
-        f"通过{unit_name}{unit_no}号机组{unit_condition}{min_load}%Pe~{max_load}%Pe自动发电控制（AGC）试验，"
-        f"检验机组AGC逻辑的正确性、升降负荷速率、相关参数的调节品质，考核协调控制系统的负荷响应能力和适应负荷连续变化的能力，"
-        f"考察控制系统的自动发电控制水平，按一定的速率跟踪中调要求的负荷指令出力，满足AGC控制技术要求。"
-        f"本机组为{unit_typedes}的火电机组，考核指标按附录B中{unit_typedes}的火电机组指标执行。"),
+    "preface2": lambda: (
+        f"为了考察{unit_name}{unit_no}号机组{unit_condition}{load_range_text}调峰参与电网运行的一次调频性能，"
+        f"同时确保发电机组参与电网一次调频时的调节安全，按照相关国家、行业标准与电网调度的要求，对该机组进行一次调频试验。"),
 
-    "deepdes": (f"变动负荷AGC试验，可以选择单向斜坡变动的负荷指令变动模式和三角波变动的负荷指令变动模式中的一种或两种模式进行。"
-                f"采用单向斜坡变动的负荷指令变动模式时，单向斜坡指令变动在升、降负荷的方向上分别进行，"
-                f"两个负荷变动试验之间的稳定时间应不少于20min。采用三角波变动的负荷指令变动模式时，三角波负荷指令变动幅度为5%Pe，"
-                f"指令曲线应设计为2.5个以上的无间断连续三角波形式。变负荷AGC性能测试可在机组深度调峰负荷段、低负荷段、高负荷段分别进行。"),
-
-    "fulldes": (f"变动负荷AGC试验，可以选择单向斜坡变动的负荷指令变动模式和三角波变动的负荷指令变动模式中的一种或两种模式进行。"
-                f"采用单向斜坡变动的负荷指令变动模式时，单向斜坡指令变动在升、降负荷的方向上分别进行，两个负荷变动试验之间的稳定时间应不少于20min。"
-                f"采用三角波变动的负荷指令变动模式时，三角波负荷指令变动幅度为5%Pe，指令曲线应设计为2.5个以上的无间断连续三角波形式。"
-                f"变负荷AGC性能测试可在机组深度调峰负荷段、低负荷段、高负荷段分别进行。"),
-
-    "cycdes": lambda: (
-        f"第{cycno}周期试验"
-        f"开始时机组负荷为{startload}MW，"
-        f"目标负荷设为{endcmd}MW，"
-        f"负荷变化率设定为{setrate}MW/min，"
-        f"负荷指令{starttime}开始动作，"
-        f"实际负荷{endtime}到达目标值，"
-        f"{overtime}进入稳态，"
-        f"试验数据如表{tablenum}所示，"
-        f"试验曲线见附录A中图A.{fignum}所示。"),
-        
-    "cyccona": lambda: (f"a) 负荷平均变化速率最小为{minrate}%Pe/min，参照表B.{annexnum}，指标{conjudge}相关要求；"),
-    "cycconb": lambda: (f"b) 负荷响应时间最大为{respmaxtime}s，参照表B.{annexnum}，指标{conjudge}相关要求；"),
-    "cycconc": lambda: (f"c) 负荷动态过调量最大为{dynamicdev}%Pe，参照表B.{annexnum}，指标{conjudge}相关要求；"),
-    "cyccond": lambda: (f"d) 负荷稳态偏差平均值为{staticdev}%Pe，参照表B.{annexnum}，指标{conjudge}相关要求；")
+    "design1": lambda: (
+        f"本机组额定负荷{unit_cap}，机组正常运行时，当CCS协调控制投入时，一次调频由DEH控制系统和CCS协调系统共同实现。"
+        f"DEH侧的一次调频起到快速反应的作用，当DEH侧的一次调频起作用后，CCS侧的一次调频动作，"
+        f"起到避免CCS协调将一次调频作用反调回去的目的，同时CCS侧的一次调频可以最终达到一次调频要求值的目的。"
+        f"当机组在CCS协调没有投入时，一次调频功能由DEH控制系统来单独实现。"),
+                
+    "test_des_start": lambda: (f"试验时，投入CCS控制方式，负荷稳定在{load_point}MW左右，通过强制改变转差数值进行试验，"
+                               f"分别强制转速差为{speed_dev_sum}即网频频差{Hz_dev_sum}。"),
+    "test_des_single": lambda: (f"{time_start}试验开始，把逻辑中的转差信号强制为{speed_dev}（{Hz_dev}），待负荷稳定后，将强制值恢复。"
+                                 f"观察并记录试验结果，见试验数据及过程分析表4-{tablenum}和4-{tablenum+1}，曲线记录见附录A中图A.{fignum}。"),
+    "conclusion": lambda: (
+        f"试验数据表明，{unit_name}{unit_no}号机组在{unit_condition}{load_range_text}{test_type}的功能，在{load_pointsum_text}工况下"
+        f"对应的响应滞后时间、上升时间、调节时间、75%目标负荷时间、90%目标负荷时间等动态数据指标。"
+        f"能够满足国家标准GB/T 40595-2021《并网电源一次调频技术规定及试验导则》和《京津唐电网燃煤发电机组灵活性改造能力验收监管暂行办法》所规定的要求。"
+                           
+                          
+                           
+                           ),
 
     
 }

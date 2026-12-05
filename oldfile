@@ -1,0 +1,718 @@
+ {   
+    # if deepdic:
+    #     deep_maxvalue, deep_minvalue = 0.0, 100.0
+    #     for key in deepdic.keys():
+    #         # print(key[])
+    #         if deep_maxvalue < max(key[0],key[1]):
+    #             deep_maxvalue = max(key[0],key[1])
+    #         if deep_minvalue > min(key[0],key[1]):
+    #             deep_minvalue = min(key[0],key[1])       
+    #     content.append([alphno[i] +"深度调峰负荷段："+str(round(deep_minvalue, 1))+"%Pe~"+str(round(deep_maxvalue, 1))+"%Pe。", 0])
+    #     parastyle.append("Normal")
+    #     charstyle.append("Default Paragraph Font")
+    #     i += 1
+    # elif normaldic_deep:
+    #     ndeep_maxvalue, ndeep_minvalue = 0.0, 100.0
+    #     for key in normaldic_deep.keys():
+    #         # print(key[])
+    #         if ndeep_maxvalue < max(key[0], key[1]):
+    #             ndeep_maxvalue = max(key[0], key[1])
+    #         if ndeep_minvalue > min(key[0], key[1]):
+    #             ndeep_minvalue = min(key[0], key[1])
+    #     content.append([alphno[i] + "深度调峰负荷段："+str(round(ndeep_minvalue, 1))+"%Pe~"+str(round(ndeep_maxvalue, 1))+"%Pe。", 0])
+    #     parastyle.append("Normal")
+    #     charstyle.append("Default Paragraph Font")
+    #     i += 1
+    # if normaldic_low:
+    #     nlow_maxvalue, nlow_minvalue = 0.0, 100.0
+    #     for key in normaldic_low.keys():
+    #         # print(key[])
+    #         if nlow_maxvalue < max(key[0], key[1]):
+    #             nlow_maxvalue = max(key[0], key[1])
+    #         if nlow_minvalue > min(key[0], key[1]):
+    #             nlow_minvalue = min(key[0], key[1])       
+    #     content.append([alphno[i] + "低负荷段："+str(round(nlow_minvalue, 1))+"%Pe~"+str(round(nlow_maxvalue, 1))+"%Pe。", 0])
+    #     parastyle.append("Normal")
+    #     charstyle.append("Default Paragraph Font")
+    #     i += 1
+    # if normaldic_high:
+    #     nhigh_maxvalue, nhigh_minvalue = 0.0, 100.0
+    #     for key in normaldic_high.keys():
+    #         # print(key[])
+    #         if nhigh_maxvalue < max(key[0], key[1]):
+    #             nhigh_maxvalue = max(key[0], key[1])
+    #         if nhigh_minvalue > min(key[0], key[1]):
+    #             nhigh_minvalue = min(key[0], key[1])       
+    #     content.append([alphno[i] + "高负荷段："+str(round(nhigh_minvalue, 1))+"%Pe~"+str(round(nhigh_maxvalue, 1))+"%Pe。", 0])
+    #     parastyle.append("Normal")
+    #     charstyle.append("Default Paragraph Font")
+    #     i += 1 
+    # if normaldic_deep:
+    #     ndeep_maxvalue, ndeep_minvalue = 0.0, 100.0
+    #     for key in normaldic_deep.keys():
+    #         # print(key[])
+    #         if ndeep_maxvalue < max(key[0], key[1]):
+    #             ndeep_maxvalue = max(key[0], key[1])
+    #         if ndeep_minvalue > min(key[0], key[1]):
+    #             ndeep_minvalue = min(key[0], key[1]) 
+    
+    # if deepdic:  # 深调部分描述5.3节
+    #     # 5.3总述
+    #     content.append(["深度调峰负荷段变动负荷性能测试", 0])
+    #     parastyle.append("Heading 2")
+    #     charstyle.append("标题 2 字符")
+
+    #     content.append([PFRdes.report_des["deepdes"], 0])
+    #     parastyle.append("Normal")
+    #     charstyle.append("Default Paragraph Font")
+
+    #     content.append([f"本机组在{unit_conditiontext}下采用单向斜坡变动的负荷指令变动模式，在机组深度调峰"+str(round(deep_minvalue, 1))+"%Pe~"+str(round(deep_maxvalue, 1))+"%Pe负荷段进行试验。", 0])
+    #     parastyle.append("Normal")
+    #     charstyle.append("Default Paragraph Font")
+
+    #     # 深调区段描述，5.3.*节
+    #     # 先遍历相同降（后升）负荷段，在对每个周期进行描述
+    #     for key, value in deepdic.items():
+    #         if key[2] == 0:
+    #             state = "降负荷"
+    #         else:
+    #             state = "升负荷"
+            
+    #         content.append(["深度调峰负荷段"+str(round(key[0], 1))+"%Pe~"+str(round(key[1], 1))+"%Pe"+state+"试验", 0])
+    #         parastyle.append("Heading 3")
+    #         charstyle.append("标题 3 字符")
+    #         # print(value[0])
+    #         # print(data_info[value[0]][1])
+    #         textvalue = "试验时间："+data_info[value[0]][1].strftime("%Y年%m月%d日")+"；"
+    #         content.append([textvalue, 0])
+    #         parastyle.append("Normal")
+    #         charstyle.append("Default Paragraph Font")
+
+    #         textvalue = "负荷范围："+str(round(key[0]*0.01*unit_info.unit_cap, 1))+"MW~"+str(round(key[1]*0.01*unit_info.unit_cap, 1))+"MW；"
+    #         content.append([textvalue, 0])
+    #         parastyle.append("Normal")
+    #         charstyle.append("Default Paragraph Font")
+
+    #         textvalue = "负荷变化速率设定："+str(data_info[value[0]][10])+"MW/min。"
+    #         content.append([textvalue, 0])
+    #         parastyle.append("Normal")
+    #         charstyle.append("Default Paragraph Font")
+    #         i = 0
+    #         for cyc in value:               
+    #             PFRdes.cycno = chineseNo[i]
+    #             PFRdes.startload = data_info[cyc][3]
+    #             PFRdes.endcmd = data_info[cyc][8]
+    #             PFRdes.setrate = data_info[cyc][10]
+    #             PFRdes.starttime = data_info[cyc][1].strftime("%Y年%m月%d日%H时%M分%S秒")
+    #             PFRdes.endtime = data_info[cyc][7].strftime("%Y年%m月%d日%H时%M分%S秒")
+    #             PFRdes.overtime = data_info[cyc][7].strftime("%H时%M分")
+    #             PFRdes.tablenum = "6-"+str(tablenum)
+    #             PFRdes.fignum = fignum  # data_info[cyc][19]
+    #             textvalue = PFRdes.report_des["cycdes"]()
+    #             content.append([textvalue, 0])
+    #             parastyle.append("Normal")
+    #             charstyle.append("Default Paragraph Font")
+    #             # 插图用
+    #             figkey = f"A.{fignum}"
+    #             figvalue = [f"图A.{fignum}   深度调峰负荷段{str(round(key[0], 1))}%Pe~{str(round(key[1], 1))}%Pe第{chineseNo[i]}周期{state}试验曲线",
+    #                         data_info[cyc][19],
+    #                         cyc]
+    #             figdic[figkey] = figvalue
+    #             fignum += 1
+    #             i += 1
+    #             tablenum += 1
+                
+    #     # insert_para(doc, '{content_53}', parastyle, charstyle, content)
+
+    # tablenum = 1
+    # ordered_normal_groups = []  # 全负荷段各组：按用户调整后的周期顺序(report_cycle_order)排序，正文与第七节表格共用
+    # if normaldic_deep or normaldic_low or normaldic_high: # 全负荷部分描述5.4节
+    #     cycle_order_index = {
+    #         float(cycle): index for index, cycle in enumerate(report_cycle_order)
+    #     }
+    #     for segment_name, segment_groups, annex_number in (
+    #         ("深度调峰", normaldic_deep, "2"),
+    #         ("低", normaldic_low, "1"),
+    #         ("高", normaldic_high, "1"),
+    #     ):
+    #         for key, values in segment_groups.items():
+    #             first_cycle_index = min(
+    #                 cycle_order_index.get(float(cycle), 10**9)
+    #                 for cycle in values
+    #             )
+    #             ordered_normal_groups.append(
+    #                 (first_cycle_index, segment_name, annex_number, key, values)
+    #             )
+    #     ordered_normal_groups.sort(key=lambda item: item[0])
+    #     # 全负荷段表格所在章节号：有深调数据时为第7节，否则为第6节
+    #     full_table_section = 7 if deepdic else 6
+    #     content.append(["全负荷段变动负荷性能测试", 0])
+    #     parastyle.append("Heading 2")
+    #     charstyle.append("标题 2 字符")
+
+    #     content.append([PFRdes.report_des["fulldes"], 0])
+    #     parastyle.append("Normal")
+    #     charstyle.append("Default Paragraph Font")
+
+    #     fullmin = min(ndeep_minvalue, nlow_minvalue, nhigh_minvalue)
+    #     fullmax = max(ndeep_maxvalue, nlow_maxvalue, nhigh_maxvalue)
+    #     # if normaldic_low:
+    #     #     fullmin = min(ndeep_minvalue, nlow_minvalue, nhigh_minvalue)
+    #     # else:
+    #     #     fullmin = min(nlow_minvalue, nhigh_minvalue)
+
+    #     # if nlow_maxvalue:
+    #     #     fullmax = max(ndeep_maxvalue, nlow_maxvalue, nhigh_maxvalue)
+    #     # else:
+    #     #     fullmax = nhigh_maxvalue
+        
+    #     content.append([f"本机组在{unit_conditiontext}下采用单向斜坡变动的负荷指令变动模式，在机组全负荷"+str(round(fullmin, 1))+"%Pe~"+str(round(fullmax, 1))+"%Pe段进行试验。", 0])
+    #     parastyle.append("Normal")
+    #     charstyle.append("Default Paragraph Font")
+
+    #     # 全负荷部分描述5.4.*节（与第七节表格同序，随用户调整后的周期顺序生成）
+    #     for _, segment_name, annex_number, key, value in ordered_normal_groups:
+    #         segment_title = segment_name + "负荷段"
+    #         if key[2] == 0:
+    #             state = "降负荷"
+    #         else:
+    #             state = "升负荷"
+    #         content.append([segment_title+str(round(key[0], 1))+"%Pe~"+str(round(key[1], 1))+"%Pe"+state+"试验", 0])
+    #         parastyle.append("Heading 3")
+    #         charstyle.append("标题 3 字符")
+    #         textvalue = "试验时间："+data_info[value[0]][1].strftime("%Y年%m月%d日")+"；"
+    #         content.append([textvalue, 0])
+    #         parastyle.append("Normal")
+    #         charstyle.append("Default Paragraph Font")
+
+    #         textvalue = "负荷范围："+str(round(key[0]*0.01*unit_info.unit_cap, 1))+"MW~"+str(round(key[1]*0.01*unit_info.unit_cap, 1))+"MW；"
+    #         content.append([textvalue, 0])
+    #         parastyle.append("Normal")
+    #         charstyle.append("Default Paragraph Font")
+
+    #         textvalue = "负荷变化速率设定："+str(data_info[value[0]][10])+"MW/min。"
+    #         content.append([textvalue, 0])
+    #         parastyle.append("Normal")
+    #         charstyle.append("Default Paragraph Font")
+    #         i = 0
+    #         for cyc in value:
+    #             PFRdes.cycno = chineseNo[i]
+    #             PFRdes.startload = data_info[cyc][3]
+    #             PFRdes.endcmd = data_info[cyc][8]
+    #             PFRdes.setrate = data_info[cyc][10]
+    #             PFRdes.starttime = data_info[cyc][1].strftime("%Y年%m月%d日%H时%M分%S秒")
+    #             PFRdes.endtime = data_info[cyc][7].strftime("%Y年%m月%d日%H时%M分%S秒")
+    #             PFRdes.overtime = data_info[cyc][7].strftime("%H时%M分")
+    #             PFRdes.tablenum = str(full_table_section)+"-"+str(tablenum)
+    #             PFRdes.fignum = fignum  # data_info[cyc][19]
+    #             textvalue = PFRdes.report_des["cycdes"]()
+    #             content.append([textvalue, 0])
+    #             parastyle.append("Normal")
+    #             charstyle.append("Default Paragraph Font")
+    #             # 插图用
+    #             figkey = f"A.{fignum}"
+    #             figvalue = [f"图A.{fignum}   {segment_title}{str(int(key[0]))}%Pe~{str(int(key[1]))}%Pe{state}试验曲线",
+    #                     data_info[cyc][19],
+    #                     cyc]
+    #             figdic[figkey] = figvalue
+    #             fignum += 1
+    #             i += 1
+    #             tablenum += 1
+    # insert_para(doc, '{content_5}', parastyle, charstyle, content)  # 第五插入
+    
+    # progress.config(text=f"修改第六节... 10%")
+    # winname.update()
+    # # systime.sleep(2)
+    # # 第六内容
+    # seccount = 5  # 第六、七节共用，若没有深调段，就全负荷变为6
+    # # 第六节数据分析
+    # content.clear()
+    # parastyle.clear()
+    # charstyle.clear()
+    # tableinsertdic = {}  # 待插入表格字典
+    # tableno = 1  # 表格计数
+    # if deepdic:
+    #     seccount += 1
+    #     content.append(["深度调峰负荷段试验主要数据及过程分析", 0]) # 6
+    #     parastyle.append("Heading 1")
+    #     charstyle.append("标题 1 字符")
+    #     for key, values in deepdic.items():
+    #         systime.sleep(0.1)
+    #         if key[2] == 0:
+    #             state = "降负荷"
+    #         else:
+    #             state = "升负荷"
+    #         content.append(["深度调峰负荷段"+str(round(key[0], 1))+"%Pe~"+str(round(key[1], 1))+"%Pe单向斜坡"+state+"试验数据及分析", 0]) # 6.1
+    #         parastyle.append("Heading 2")
+    #         charstyle.append("标题 2 字符")
+    #         content.append(["深度调峰负荷段"+str(round(key[0], 1))+"%Pe~"+str(round(key[1], 1))+"%Pe单向斜坡"+state+"试验数据", 0]) # 6.1.1
+    #         parastyle.append("Heading 3")
+    #         charstyle.append("标题 3 字符")
+    #         groupno = 1
+    #         minrate, respmaxtime, dynamicdev, staticdev = 100, 0, 0, 0
+    #         for value in values:
+    #             if len(values) > 1:
+    #                 textvalue = "表"+str(seccount)+"-"+str(tableno)+"  深度调峰负荷段"+str(int(key[0]))+"%Pe~"+str(int(key[1]))+"%Pe第"+chineseNo[groupno-1]+"周期"+state+"试验主要数据记录表"
+    #             elif len(values) == 1:
+    #                 textvalue = "表"+str(seccount)+"-"+str(tableno)+"  深度调峰负荷段"+str(int(key[0]))+"%Pe~"+str(int(key[1]))+"%Pe"+state+"试验主要数据记录表"
+    #             content.append([textvalue, 0]) # 表头
+    #             parastyle.append("标题 Table")
+    #             charstyle.append("标题 Table 字符")
+    #             # 此处插入表格标记
+    #             tableinsertlag = "{"+"table"+str(seccount)+"-"+str(tableno)+"}"
+    #             content.append([tableinsertlag, 0]) 
+    #             parastyle.append("Normal")
+    #             charstyle.append("Default Paragraph Font")
+
+    #             tableinsertdic[tableinsertlag] = [value]
+                
+    #             minrate = min(minrate, round(data_info[value][13]/(0.01*unit_info.unit_cap), 2))  # 变负荷速率最小值
+    #             respmaxtime = max(respmaxtime, data_info[value][12])  # 变负荷响应时间最大值
+    #             dynamicdev = max(dynamicdev, data_info[value][15])  # 变负荷动态过调量最大值
+    #             staticdev = max(staticdev, data_info[value][17])  # 变负荷稳态偏差最大值
+    #             groupno += 1
+    #             tableno += 1
+    #         # 周期统计结论
+    #         standardlist = group_to_standard(values,[0,0],0) # 深调段标准
+    #         content.append(["深度调峰负荷段"+str(round(key[0], 1))+"%Pe~"+str(round(key[1], 1))+"%Pe单向斜坡"+state+"试验数据分析", 0]) # 6.1.2
+    #         parastyle.append("Heading 3")
+    #         charstyle.append("标题 3 字符")
+ 
+    #         PFRdes.minrate = minrate
+    #         PFRdes.respmaxtime = respmaxtime
+    #         PFRdes.dynamicdev = dynamicdev
+    #         PFRdes.staticdev = staticdev
+    #         PFRdes.annexnum = "2"
+    #         if minrate < standardlist[0]:  # 速率判断
+    #             error = 1
+    #             PFRdes.conjudge = "不满足"
+    #         else:
+    #             error = 0
+    #             PFRdes.conjudge = "满足"
+    #         textvalue = PFRdes.report_des["cyccona"]()
+    #         content.append([textvalue, error]) # 6.1.2.1
+    #         parastyle.append("Normal")
+    #         charstyle.append("Default Paragraph Font")
+
+    #         if respmaxtime > standardlist[1]:  # 响应时间判断
+    #             error = 1
+    #             PFRdes.conjudge = "不满足"
+    #         else:
+    #             error = 0
+    #             PFRdes.conjudge = "满足"
+    #         textvalue = PFRdes.report_des["cycconb"]()
+    #         content.append([textvalue, error]) # 6.1.2.2
+    #         parastyle.append("Normal")
+    #         charstyle.append("Default Paragraph Font")
+
+    #         if dynamicdev > standardlist[2]:  # 动态过调量判断
+    #             error = 1
+    #             PFRdes.conjudge = "不满足"
+    #         else:
+    #             error = 0
+    #             PFRdes.conjudge = "满足"
+    #         textvalue = PFRdes.report_des["cycconc"]()
+    #         content.append([textvalue, error]) # 6.1.2.3
+    #         parastyle.append("Normal")
+    #         charstyle.append("Default Paragraph Font")
+
+    #         if staticdev > standardlist[3]:  # 稳态偏差判断
+    #             error = 1
+    #             PFRdes.conjudge = "不满足"
+    #         else:
+    #             error = 0
+    #             PFRdes.conjudge = "满足"
+    #         textvalue = PFRdes.report_des["cyccond"]()
+    #         content.append([textvalue, error]) # 6.1.2.4
+    #         parastyle.append("Normal")
+    #         charstyle.append("Default Paragraph Font")
+    # insert_para(doc, '{content_6}', parastyle, charstyle, content)  # 第六节插入
+
+    # progress.config(text=f"修改第七节... 20%")
+    # winname.update()
+    # # systime.sleep(2)
+    # #  第七节内容
+    # content.clear()
+    # parastyle.clear()
+    # charstyle.clear()
+    # tableno = 1  # 表格计数
+    # if normaldic_deep or normaldic_low or normaldic_high:
+    #     content.append(["全负荷段试验主要数据及过程分析", 0]) # 7
+    #     parastyle.append("Heading 1")
+    #     charstyle.append("标题 1 字符")
+    #     seccount += 1
+    #     # ordered_normal_groups 已在5.4节正文生成时按用户调整后的周期顺序构建并排序，
+    #     # 此处直接复用，保证表格编号与正文"表x-x"引用一一对应
+
+    #     for _, segment_name, annex_number, key, values in ordered_normal_groups:
+    #             systime.sleep(0.1)
+    #             if key[2] == 0:
+    #                 state = "降负荷"
+    #             else:
+    #                 state = "升负荷"
+    #             content.append([segment_name+"负荷段"+str(round(key[0], 1))+"%Pe~"+str(round(key[1], 1))+"%Pe单向斜坡"+state+"试验数据及分析", 0]) # 7.1
+    #             parastyle.append("Heading 2")
+    #             charstyle.append("标题 2 字符")
+    #             content.append([segment_name+"负荷段"+str(round(key[0], 1))+"%Pe~"+str(round(key[1], 1))+"%Pe单向斜坡"+state+"试验数据", 0]) # 7.1.1
+    #             parastyle.append("Heading 3")
+    #             charstyle.append("标题 3 字符")
+
+    #             groupno = 1
+    #             minrate, respmaxtime, dynamicdev, staticdev = 100, 0, 0, 0
+    #             for value in values:
+    #                 if len(values) > 1:
+    #                     textvalue = "表"+str(seccount)+"-"+str(tableno)+"  "+segment_name+"负荷段"+str(int(key[0]))+"%Pe~"+str(int(key[1]))+"%Pe第"+chineseNo[groupno-1]+"周期"+state+"试验主要数据记录表"
+    #                 elif len(values) == 1:
+    #                     textvalue = "表"+str(seccount)+"-"+str(tableno)+"  "+segment_name+"负荷段"+str(int(key[0]))+"%Pe~"+str(int(key[1]))+"%Pe"+state+"试验主要数据记录表"
+    #                 content.append([textvalue, 0]) # 表头
+    #                 parastyle.append("标题 Table")
+    #                 charstyle.append("标题 Table 字符")
+    #                 # 此处插入表格标记
+    #                 tableinsertlag = "{"+"table"+str(seccount)+"-"+str(tableno)+"}"
+    #                 content.append([tableinsertlag, 0]) 
+    #                 parastyle.append("Normal")
+    #                 charstyle.append("Default Paragraph Font")
+
+    #                 tableinsertdic[tableinsertlag] = [value]
+                    
+    #                 minrate = min(minrate, round(data_info[value][13]/(0.01*unit_info.unit_cap), 2))  # 变负荷速率最小值
+    #                 respmaxtime = max(respmaxtime, data_info[value][12])  # 变负荷响应时间最大值
+    #                 dynamicdev = max(dynamicdev, data_info[value][15])  # 变负荷动态过调量最大值
+    #                 staticdev = max(staticdev, data_info[value][17])  # 变负荷稳态偏差最大值
+    #                 groupno += 1
+    #                 tableno += 1
+    #             # 周期统计结论
+    #             standardlist = group_to_standard(values,[0,0],0) # 深调段标准
+    #             content.append([segment_name+"负荷段"+str(round(key[0], 1))+"%Pe~"+str(round(key[1], 1))+"%Pe单向斜坡"+state+"试验数据分析", 0]) # 6.1.2
+    #             parastyle.append("Heading 3")
+    #             charstyle.append("标题 3 字符")
+    
+    #             PFRdes.minrate = minrate
+    #             PFRdes.respmaxtime = respmaxtime
+    #             PFRdes.dynamicdev = dynamicdev
+    #             PFRdes.staticdev = staticdev
+    #             PFRdes.annexnum = annex_number
+    #             if minrate < standardlist[0]:  # 速率判断
+    #                 error = 1
+    #                 PFRdes.conjudge = "不满足"
+    #             else:
+    #                 error = 0
+    #                 PFRdes.conjudge = "满足"
+    #             textvalue = PFRdes.report_des["cyccona"]()
+    #             content.append([textvalue, error]) # 7.1.2.1
+    #             parastyle.append("Normal")
+    #             charstyle.append("Default Paragraph Font")
+
+    #             if respmaxtime > standardlist[1]:  # 响应时间判断
+    #                 error = 1
+    #                 PFRdes.conjudge = "不满足"
+    #             else:
+    #                 error = 0
+    #                 PFRdes.conjudge = "满足"
+    #             textvalue = PFRdes.report_des["cycconb"]()
+    #             content.append([textvalue, error]) # 6.1.2.2
+    #             parastyle.append("Normal")
+    #             charstyle.append("Default Paragraph Font")
+
+    #             if dynamicdev > standardlist[2]:  # 动态过调量判断
+    #                 error = 1
+    #                 PFRdes.conjudge = "不满足"
+    #             else:
+    #                 error = 0
+    #                 PFRdes.conjudge = "满足"
+    #             textvalue = PFRdes.report_des["cycconc"]()
+    #             content.append([textvalue, error]) # 6.1.2.3
+    #             parastyle.append("Normal")
+    #             charstyle.append("Default Paragraph Font")
+
+    #             if staticdev > standardlist[3]:  # 稳态偏差判断
+    #                 error = 1
+    #                 PFRdes.conjudge = "不满足"
+    #             else:
+    #                 error = 0
+    #                 PFRdes.conjudge = "满足"
+    #             textvalue = PFRdes.report_des["cyccond"]()
+    #             content.append([textvalue, error]) # 6.1.2.4
+    #             parastyle.append("Normal")
+    #             charstyle.append("Default Paragraph Font")
+            
+    # insert_para(doc, '{content_7}', parastyle, charstyle, content)  # 第七节插入
+
+    # #  插入第六、七节表格
+    # insert_table(doc, tableinsertdic)
+    # progress.config(text=f"修改第八节... 30%")
+    # winname.update()
+    # # systime.sleep(2)
+    # #  第八节结论
+    # content.clear()
+    # parastyle.clear()
+    # charstyle.clear()
+    # # print(deepdic)
+    # no =0 # 序号
+    #     # a)结论
+    # maxload1 = max(deep_maxvalue, ndeep_maxvalue, nlow_maxvalue, nhigh_maxvalue)
+    # minload1 = min(deep_minvalue, ndeep_minvalue, nlow_minvalue, nhigh_minvalue)
+    # textvalue = (f"{alphno[no]} {unit_info.unit_name}{unit_info.unit_no}号机组{unit_conditiontext}PFR最低负荷{round(minload1/100*unit_info.unit_cap,2)}MW，"
+    #              f"PFR负荷调节范围为：{round(minload1/100*unit_info.unit_cap,2)}MW~{round(maxload1/100*unit_info.unit_cap,2)}MW。")
+    # content.append([textvalue, 0]) 
+    # parastyle.append("Normal")
+    # charstyle.append("Default Paragraph Font")
+
+    # # b)深调部分
+    # if deepdic:    
+    #     # print(deepdic)  
+    #     con_deepdic = conclusiondic(deepdic)
+    #     for key, value in con_deepdic.items(): # 每个字典con_deepdic对应一个结论
+    #         # print(con_deepdic)
+    #         # 本负荷段没有数据
+    #         color = 0
+    #         if len(value) == 0:
+    #             continue
+    #         elif len(value)%2 != 0: # 升降次数不同
+    #             tkinter.messagebox.showerror(title="错误", message=f"深调部分负荷段{key}升降次数不同")
+    #             color = 1
+    #         minrate = 100  # 变负荷速率最小值
+    #         respmaxtime = 0  # 变负荷响应时间最大值
+    #         dynamicdev = 0  # 变负荷动态过调量最大值
+    #         staticdev = 0  # 变负荷稳态偏差最大值
+    #         if len(value[0]) == 1:
+    #             frequency = f""
+    #         else:
+    #             frequency = f"{chineseNo[len(value[0])-1]}个周期" # 变化次数frequency = f"{chineseNo[len(value[0])]}个周期" # 变化次数
+    #         maxload = 0
+    #         minload = 100
+    #         # Lifting = '' # 升降
+    #         # 所有周期提取出来成为一个list
+    #         flattlists = [num for sublist in value for num in sublist]
+    #         for i in range(len(flattlists)):
+    #             if maxload < max(data_info[flattlists[i]][18]):
+    #                 maxload = max(data_info[flattlists[i]][18])
+    #             if minload > min(data_info[flattlists[i]][18]):
+    #                 minload = min(data_info[flattlists[i]][18])
+    #             if minrate > data_info[flattlists[i]][13]:
+    #                 minrate = data_info[flattlists[i]][13]            
+    #             if respmaxtime < data_info[flattlists[i]][12]:
+    #                 respmaxtime = data_info[flattlists[i]][12]
+    #             if dynamicdev < data_info[flattlists[i]][15]:
+    #                 dynamicdev = data_info[flattlists[i]][15]
+    #             if staticdev < data_info[flattlists[i]][17]:
+    #                 staticdev = data_info[flattlists[i]][17]
+    #         standardlist = group_to_standard(flattlists,[0,0],0) 
+    #         # print(minrate,standardlist[0]) 
+    #         if minrate/unit_info.unit_cap*100 < standardlist[0] or  respmaxtime > standardlist[1] \
+    #         or dynamicdev > standardlist[2] or staticdev > standardlist[3]:
+    #             color = 1
+    #         conresult = "满足" if color == 0 else "不满足"
+    #         no += 1
+    #         textvalue = (f"{alphno[no]} 深度调峰{minload}%Pe({round(minload/100*unit_info.unit_cap,2)}MW)-{maxload}%Pe({round(maxload/100*unit_info.unit_cap,2)}MW)"
+    #                      f"负荷段{frequency}升、降负荷试验中，负荷平均变化速率最小为{round(minrate/unit_info.unit_cap*100,2)}%Pe/min，响应时间最大为{respmaxtime}s，"
+    #                      f"动态过调量最大为{dynamicdev}%Pe，稳态偏差最大为{staticdev}%Pe。指标{conresult}附录B.2中{standardlist[4]}的机组要求。"
+    #                      f"指标负荷平均变化速率≥{standardlist[0]}%Pe/min、负荷响应时间≤{standardlist[1]}s、负荷动态过调量≤{standardlist[2]}%Pe、"
+    #                      f"负荷稳态偏差≤{standardlist[3]}%Pe的要求。")
+    #         content.append([textvalue, color]) 
+    #         parastyle.append("Normal")
+    #         charstyle.append("Default Paragraph Font")
+    # # c) 全程部分
+    # if normaldic_deep:
+    #     con_nordeepdic = conclusiondic(normaldic_deep)
+    #     for key,value in con_nordeepdic.items(): # 每个字典con_deepdic对应一个结论
+    #         # print(con_deepdic)
+    #         # 本负荷段没有数据
+    #         color = 0
+    #         if len(value) == 0:
+    #             continue
+    #         elif len(value)%2 != 0: # 升降次数不同
+    #             tkinter.messagebox.showerror(title="错误", message=f"深调部分负荷段{key}升降次数不同")
+    #             color = 1
+    #         minrate = 100  # 变负荷速率最小值
+    #         respmaxtime = 0  # 变负荷响应时间最大值
+    #         dynamicdev = 0  # 变负荷动态过调量最大值
+    #         staticdev = 0  # 变负荷稳态偏差最大值
+    #         if len(value[0]) == 1:
+    #             frequency = f""
+    #         else:
+    #             frequency = f"{chineseNo[len(value[0])-1]}个周期" # 变化次数
+    #         maxload = 0
+    #         minload = 100
+    #         # Lifting = '' # 升降
+    #         # 所有周期提取出来成为一个list
+    #         flattlists = [num for sublist in value for num in sublist]
+    #         for i in range(len(flattlists)):
+    #             if maxload < max(data_info[flattlists[i]][18]):
+    #                 maxload = max(data_info[flattlists[i]][18])
+    #             if minload > min(data_info[flattlists[i]][18]):
+    #                 minload = min(data_info[flattlists[i]][18])
+    #             if minrate > data_info[flattlists[i]][13]:
+    #                 minrate = data_info[flattlists[i]][13]            
+    #             if respmaxtime < data_info[flattlists[i]][12]:
+    #                 respmaxtime = data_info[flattlists[i]][12]
+    #             if dynamicdev < data_info[flattlists[i]][15]:
+    #                 dynamicdev = data_info[flattlists[i]][15]
+    #             if staticdev < data_info[flattlists[i]][17]:
+    #                 staticdev = data_info[flattlists[i]][17]
+    #         standardlist = group_to_standard(flattlists,[0,0],0) 
+    #         # print(minrate,standardlist[0]) 
+    #         if minrate/unit_info.unit_cap*100 < standardlist[0] or  respmaxtime > standardlist[1] \
+    #         or dynamicdev > standardlist[2] or staticdev > standardlist[3]:
+    #             color = 1
+    #         conresult = "满足" if color == 0 else "不满足"
+    #         no += 1
+    #         textvalue = (f"{alphno[no]} 独立全行程{minload}%Pe({round(minload/100*unit_info.unit_cap,2)}MW)-{maxload}%Pe({round(maxload/100*unit_info.unit_cap,2)}MW)"
+    #                      f"负荷段{frequency}升、降负荷试验中，负荷平均变化速率最小为{round(minrate/unit_info.unit_cap*100,2)}%Pe/min，响应时间最大为{respmaxtime}s，"
+    #                      f"动态过调量最大为{dynamicdev}%Pe，稳态偏差最大为{staticdev}%Pe。指标{conresult}附录B.2中{standardlist[4]}的机组要求。"
+    #                      f"指标负荷平均变化速率≥{standardlist[0]}%Pe/min、负荷响应时间≤{standardlist[1]}s、负荷动态过调量≤{standardlist[2]}%Pe、"
+    #                      f"负荷稳态偏差≤{standardlist[3]}%Pe的要求。")
+    #         content.append([textvalue, color]) 
+    #         parastyle.append("Normal")
+    #         charstyle.append("Default Paragraph Font")
+
+    # # d) 全程部分，50%以上合并
+    # merged_dict = {**normaldic_low, **normaldic_high}
+
+    # con_merdic = conclusiondic(merged_dict)
+    # for key,value in con_merdic.items(): # 每个字典con_deepdic对应一个结论
+    #     # print(con_deepdic)
+    #     # 本负荷段没有数据
+    #     color = 0
+    #     if len(value) == 0:
+    #         continue
+    #     elif len(value)%2 != 0: # 升降次数不同
+    #         tkinter.messagebox.showerror(title="错误", message=f"深调部分负荷段{key}升降次数不同")
+    #         color = 1
+    #     minrate = 100  # 变负荷速率最小值
+    #     respmaxtime = 0  # 变负荷响应时间最大值
+    #     dynamicdev = 0  # 变负荷动态过调量最大值
+    #     staticdev = 0  # 变负荷稳态偏差最大值
+    #     if len(value[0]) == 1:
+    #         frequency = f""
+    #     else:
+    #         frequency = f"{chineseNo[len(value[0])-1]}个周期" # 变化次数
+    #     maxload = 0
+    #     minload = 100
+    #     # Lifting = '' # 升降
+    #     # 所有周期提取出来成为一个list
+    #     flattlists = [num for sublist in value for num in sublist]
+    #     for i in range(len(flattlists)):
+    #         if maxload < max(data_info[flattlists[i]][18]):
+    #             maxload = max(data_info[flattlists[i]][18])
+    #         if minload > min(data_info[flattlists[i]][18]):
+    #             minload = min(data_info[flattlists[i]][18])
+    #         if minrate > data_info[flattlists[i]][13]:
+    #             minrate = data_info[flattlists[i]][13]            
+    #         if respmaxtime < data_info[flattlists[i]][12]:
+    #             respmaxtime = data_info[flattlists[i]][12]
+    #         if dynamicdev < data_info[flattlists[i]][15]:
+    #             dynamicdev = data_info[flattlists[i]][15]
+    #         if staticdev < data_info[flattlists[i]][17]:
+    #             staticdev = data_info[flattlists[i]][17]
+    #     standardlist = group_to_standard(flattlists,[0,0],0) 
+    #     # print(minrate,standardlist[0]) 
+    #     if minrate/unit_info.unit_cap*100 < standardlist[0] or  respmaxtime > standardlist[1] \
+    #     or dynamicdev > standardlist[2] or staticdev > standardlist[3]:
+    #         color = 1
+    #     conresult = "满足" if color == 0 else "不满足"
+    #     no += 1
+    #     textvalue = (f"{alphno[no]} 独立全行程{minload}%Pe({round(minload/100*unit_info.unit_cap,2)}MW)-{maxload}%Pe({round(maxload/100*unit_info.unit_cap,2)}MW)"
+    #                     f"负荷段{frequency}升、降负荷试验中，负荷平均变化速率最小为{round(minrate/unit_info.unit_cap*100,2)}%Pe/min，响应时间最大为{respmaxtime}s，"
+    #                     f"动态过调量最大为{dynamicdev}%Pe，稳态偏差最大为{staticdev}%Pe。指标{conresult}附录B.1中{standardlist[4]}的机组要求。"
+    #                     f"指标负荷平均变化速率≥{standardlist[0]}%Pe/min、负荷响应时间≤{standardlist[1]}s、负荷动态过调量≤{standardlist[2]}%Pe、"
+    #                     f"负荷稳态偏差≤{standardlist[3]}%Pe的要求。")
+    #     content.append([textvalue, color]) 
+    #     parastyle.append("Normal")
+    #     charstyle.append("Default Paragraph Font")
+   
+    # # 最终结论：根据各周期合格标志（速率/响应时间/动态偏差/静态偏差）判定
+    # all_nook = any(
+    #     data_info[cyc][20] or data_info[cyc][21]
+    #     or data_info[cyc][22] or data_info[cyc][23]
+    #     for cyc in data_info
+    # )
+    # if all_nook:
+    #     textvalue = (f"{unit_info.unit_name}{unit_info.unit_no}号机组{unit_conditiontext}{round(minload1,2)}%Pe~{round(maxload1,2)}%Pe"
+    #                  f"深度调峰PFR试验中部分指标未达到标准要求，建议对相关控制系统进行优化调整后复测。")
+    #     content.append([textvalue, 1])
+    # else:
+    #     textvalue = (f"{unit_info.unit_name}{unit_info.unit_no}号机组{unit_conditiontext}{round(minload1,2)}%Pe~{round(maxload1,2)}%Pe"
+    #                  f"深度调峰PFR功能完善，负荷响应能力和负荷连续变化适应能力满足电网PFR运行管理要求。")
+    #     content.append([textvalue, 0])
+    # parastyle.append("Normal")
+    # charstyle.append("Default Paragraph Font")
+    # insert_para(doc, '{content_8}', parastyle, charstyle, content) 
+    # # print(tableinsertdic)
+    # # print(figdic)
+    # progress.config(text=f"修改摘要... 40%")
+    # winname.update()
+    # systime.sleep(2)
+    # 摘要
+    }
+    
+
+    {
+    # progress.config(text=f"修改前言... 50%")
+    # winname.update()
+    # # systime.sleep(2)
+    # # 前言
+    # content.clear()
+    # parastyle.clear()
+    # charstyle.clear()
+    # preface_des = text_preface.get("1.0", "end-1c").strip()
+    # if not preface_des:
+    #     messagebox.showwarning("警告", "请输入设备描述内容，或后续补充到报告中！")
+    #     preface_des = f"补充设备描述内容"
+    #     content.append([preface_des, 1]) 
+    # else:
+    #     content.append([preface_des, 0])
+    # parastyle.append("Normal")
+    # charstyle.append("Default Paragraph Font")
+
+    # progress.config(text=f"修改前言二... 60%")
+    # winname.update()
+    # # 前言第二部分
+    # match unit_info.unit_type:
+    #     case 0:
+    #         unit_typedes = "直吹式制粉系统"
+    #     case 1:
+    #         unit_typedes = "中储式制粉系统"
+    #     case 2:
+    #         unit_typedes = "循环流化床"
+    #     case 3:
+    #         unit_typedes = "燃机"
+    #     case _:
+    #         unit_typedes = "未知类型"
+    # PFRdes.unit_typedes = unit_typedes
+    # PFRdes.unit_name = unit_info.unit_name
+    # PFRdes.unit_no = unit_info.unit_no
+    # PFRdes.unit_condition = unit_conditiontext
+    # PFRdes.min_load = minload1
+    # PFRdes.max_load = maxload1
+    
+    # textvalue = PFRdes.report_des["preface"]()
+    # content.append([textvalue, 0])
+    # parastyle.append("Normal")
+    # charstyle.append("Default Paragraph Font")
+    
+    # insert_para(doc, '{preface}', parastyle, charstyle, content)
+    
+    # progress.config(text=f"插入图片... 70%")
+    # winname.update()
+    # # systime.sleep(2)
+    # #  插入图
+    # content.clear()
+    # parastyle.clear()
+    # charstyle.clear()
+    # figlist = []
+    # for key in figdic.keys():
+    #     # 图占位符
+    #     placeholder = "{fig"+f"{figdic[key][1]}"+"}"
+    #     figlist.append([placeholder,figdic[key][1]])        
+    #     content.append([placeholder, 1])
+    #     parastyle.append("图片")
+    #     charstyle.append("图片 字符")
+    #     content.append([figdic[key][0], 0])
+    #     parastyle.append("图片")
+    #     charstyle.append("图片 字符")
+    # insert_para(doc, '{fig}', parastyle, charstyle, content) 
+    # # print(figlist)
+    # insert_fig(doc, figlist)
+    }
+    # 保存文件
